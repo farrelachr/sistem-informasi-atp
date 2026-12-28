@@ -51,18 +51,89 @@ Pengajuan baru masuk ke daftar **Menunggu Persetujuan**. Admin meninjau jadwal d
 
 ## Dashboard admin
 
-Petugas ATP yang masuk dengan akun berperan admin dapat membuka `/admin`. Halaman ini menyediakan empat pintasan untuk menangani reservasi dan memperbarui informasi yang dilihat pengunjung.
+Masuk dengan akun Google yang memiliki akses admin, lalu buka `/admin`. Aplikasi memeriksa email yang terdaftar sebagai admin atau peran `admin` pada tabel `profiles`. Pengunjung tanpa akses admin diarahkan kembali ke beranda.
 
-![Dashboard admin ATP IPB dengan menu Reservasi, Visualisasi Jadwal, Kelola Produk, dan Kelola Kegiatan](docs/screenshots/dashboard-admin.jpg)
+![Dashboard admin ATP IPB dengan empat pintasan dan navigasi ke pengaturan profil](docs/screenshots/dashboard-admin.jpg)
 
-| Menu | Fungsi |
+| Tugas | Menu | Alamat |
+| --- | --- | --- |
+| Memeriksa berkas dan memutuskan permohonan | [Reservasi](#reservasi) | `/admin/reservasi` |
+| Mencocokkan tanggal, sesi, dan ruangan | [Visualisasi Jadwal](#visualisasi-jadwal) | `/admin/jadwal` |
+| Mengatur harga, foto, dan kategori produk | [Kelola Produk](#kelola-produk) | `/admin/katalog` |
+| Memperbarui program yang tampil di beranda | [Kelola Kegiatan](#kelola-kegiatan) | `/admin/kegiatan` |
+| Mengubah kontak dan jam operasional ATP | [Profil ATP](#profil-atp) | `/admin/profil` |
+
+Empat menu pertama tersedia sebagai kartu di dashboard. **Profil** dapat dibuka dari bilah navigasi. Di layar kecil, buka ikon menu untuk berpindah halaman. Pilih **Dashboard** untuk kembali ke halaman utama admin atau **Logout** untuk mengakhiri sesi.
+
+### Reservasi
+
+Halaman ini memisahkan **Menunggu Persetujuan** dari **Riwayat Reservasi**. Pengajuan terbaru muncul lebih dahulu. Pilih **Refresh Data** untuk memuat ulang daftar.
+
+1. **Periksa pemohon.** Cocokkan nama, instansi, email, nomor telepon, dan jumlah pengunjung dengan permohonan.
+2. **Periksa layanan.** Baca jenis kebutuhan, rincian layanan, dan tanggal kegiatan. Pilih **Lihat Dokumen** untuk membuka surat pendukung jika tersedia.
+3. **Ambil keputusan.** Pilih **Setujui** untuk menjalankan pemeriksaan bentrok, lalu konfirmasi. Jika memilih **Tolak**, admin dapat mengisi alasan yang akan terlihat di riwayat pemohon. Membatalkan dialog mempertahankan status semula.
+4. **Periksa hasil.** Setelah keputusan tersimpan, pengajuan berpindah ke riwayat dengan status disetujui atau ditolak. Tombol keputusan hanya tersedia untuk pengajuan yang masih menunggu.
+
+#### Pemeriksaan bentrok
+
+Daftar reservasi dan kalender menggunakan [aturan yang sama](lib/reservation/conflict.ts). Sistem membandingkan pengajuan dengan reservasi **yang sudah disetujui**, untuk layanan yang sama dan tanggal yang beririsan. Jika ada bentrok, aplikasi menampilkan peringatan dan menghentikan persetujuan.
+
+| Layanan | Kondisi yang menghalangi persetujuan |
 | --- | --- |
-| **Reservasi** · `/admin/reservasi` | Tinjau permohonan yang menunggu persetujuan, buka surat pendukung, dan setujui atau tolak pengajuan. Admin dapat menambahkan alasan penolakan yang akan muncul di riwayat pemohon. |
-| **Visualisasi Jadwal** · `/admin/jadwal` | Pilih tanggal pada kalender untuk memeriksa slot dan melihat reservasi hari itu. Admin dapat menyetujui atau menolak pengajuan langsung dari kalender. |
-| **Kelola Produk** · `/admin/katalog` | Tambah atau edit nama, kategori, harga, deskripsi, dan foto produk. Atur urutan foto untuk memilih sampul, lalu simpan sebagai draf atau terbitkan di katalog. |
-| **Kelola Kegiatan** · `/admin/kegiatan` | Cari kegiatan berdasarkan nama atau deskripsi, perbarui informasi dan gambar, lalu pilih kegiatan yang akan ditampilkan di beranda. |
+| Agroedutourism | Sesi kunjungan yang sama sudah dipesan. |
+| Agripreneurcamp | Sesi pelatihan yang sama sudah dipesan. |
+| Peminjaman ruangan | Ruangannya sama dan pilihan waktunya sama, atau salah satu pemesanan di ruangan itu berlangsung sehari penuh. |
+| Camping | Rentang tanggal bertumpang tindih, termasuk jika tanggal mulai bertepatan dengan tanggal selesai reservasi lain. |
+| Survei atau wawancara | Jam mulai sama persis. |
 
-Menu **Profil** di bilah navigasi membuka `/admin/profil`. Di sini admin dapat memperbarui email, nomor telepon, jam operasional, dan tautan Instagram ATP.
+### Visualisasi Jadwal
+
+Gunakan kalender saat ingin memeriksa kapasitas sebelum mengambil keputusan. Pindah bulan dengan tombol panah, pilih **Hari Ini** untuk kembali ke tanggal sekarang, atau gunakan **Daftar Tabel Reservasi** untuk memeriksa dokumen. **Refresh Data** memuat ulang jadwal.
+
+- **Filter layanan.** Pilih **Semua Layanan** atau salah satu dari lima layanan. Reservasi yang ditolak tidak memengaruhi ketersediaan.
+- **Warna tanggal.** Hijau berarti tersedia, kuning berarti ada pengajuan yang menunggu, dan merah berarti setidaknya satu pengajuan sudah disetujui. Kotak tanggal menampilkan hingga dua pengajuan dan jumlah sisanya.
+- **Detail Layanan & Booking.** Klik tanggal untuk melihat seluruh pengajuan hari itu, termasuk yang ditolak dan yang berada di luar filter layanan. Setiap entri menampilkan layanan, status, data kontak, instansi, dan jumlah pengunjung. Admin dapat memilih **Setujui** atau **Tolak** untuk pengajuan yang menunggu.
+- **Ketersediaan Slot Layanan.** Panel ini merinci tiga sesi Agroedutourism dan tiga ruangan, yaitu Balai Rakyat Indonesia, Ruang Meeting, dan Ruang VIP. Untuk layanan lain, periksa rincian pada daftar pengaju.
+
+Sebagai contoh, jika Sesi 1 Agroedutourism sudah disetujui, tanggal tersebut bisa berwarna merah. Periksa Sesi 2 dan Sesi 3 sebelum menyimpulkan bahwa seluruh sesi telah terisi.
+
+### Kelola Produk
+
+1. **Temukan produk.** Cari nama atau deskripsi, lalu saring berdasarkan kategori dan status. Urutkan nama A–Z atau Z–A, atau harga dari terendah maupun tertinggi.
+2. **Buka editor.** Pilih **Tambah Produk** untuk membuat entri atau klik baris produk untuk mengeditnya. Pilih kategori yang tersedia atau ketik nama kategori baru.
+3. **Lengkapi detail.** Isi nama, harga jual dalam rupiah, deskripsi, dan galeri foto. Foto pertama menjadi sampul.
+4. **Simpan atau terbitkan.** Untuk **Draft**, cukup isi nama. Untuk **Publish**, lengkapi juga kategori, harga lebih dari Rp0, deskripsi, dan foto sampul.
+
+### Kelola Kegiatan
+
+Pilih **Tambah Kegiatan** untuk membuat program baru. Untuk memperbarui program yang sudah ada, cari nama atau deskripsinya, saring berdasarkan status, lalu urutkan nama A–Z atau Z–A. Klik baris kegiatan untuk membuka editor.
+
+- **Draft** memerlukan nama kegiatan. **Publish** juga memerlukan deskripsi dan foto sampul.
+- Beranda menampilkan hingga lima kartu kegiatan dan memprioritaskan Agroedutourism. Jika jumlah kegiatan terbit kurang dari lima, aplikasi melengkapi daftar dengan kegiatan bawaan. Karena itu, nama kegiatan bawaan masih bisa muncul setelah entri terkait dijadikan draf.
+
+#### Kontrol yang sama di editor produk dan kegiatan
+
+| Kontrol | Cara kerja |
+| --- | --- |
+| **Semua**, **Published**, **Drafts** | Saring daftar berdasarkan status. Pada tab Semua, entri terbit muncul sebelum draf. Pengurutan berlaku di setiap kelompok. Jika pencarian tidak menghasilkan entri, pilih **Reset Filter**. |
+| **Galeri** | Pilih atau seret hingga 10 foto per entri. Geser foto untuk mengubah urutan dan gunakan tombol hapus pada foto yang ingin dikeluarkan. |
+| **Draft** dan **Publish** | Simpan pekerjaan sebagai draf atau terbitkan setelah semua kolom wajib lengkap. Menyimpan entri terbit sebagai draf mengubah statusnya kembali menjadi draf. |
+| **Batal** pada entri baru | Formulir tanpa perubahan langsung ditutup. Jika sudah ada perubahan, aplikasi mencoba menyimpan draf otomatis, termasuk saat nama masih kosong. |
+| **Batal** saat mengedit | Perubahan yang belum disimpan dibuang. Jika entri sudah terbit, aplikasi meminta konfirmasi terlebih dahulu dan versi terbit tetap tampil. |
+| **Hapus** | Buka dari daftar atau editor, lalu pilih **Ya, Hapus** untuk menghapus entri secara permanen. Pilih **Batal** untuk mempertahankannya. |
+
+### Profil ATP
+
+Menu **Profil** mengatur informasi publik ATP. Formulir memuat data yang tersimpan dan memeriksa empat kolom sebelum menyimpan perubahan.
+
+| Kolom | Ketentuan |
+| --- | --- |
+| Email | Wajib diisi dengan alamat email yang valid. |
+| Nomor telepon | Minimal delapan karakter. Gunakan angka, spasi, tanda hubung, atau tanda tambah untuk kode negara. |
+| Jam operasional | Wajib diisi, misalnya “Senin–Jumat, 08.00–16.00 WIB”. |
+| Tautan Instagram | Wajib berupa URL lengkap, misalnya `https://www.instagram.com/nama_akun/`. |
+
+Pilih **Simpan Perubahan** untuk memperbarui profil. Jika validasi gagal, perbaiki kolom yang ditandai. **Reset Data** memuat kembali nilai terakhir dari database dan membuang perubahan yang belum disimpan.
 
 ## Fasilitas dan produk
 
