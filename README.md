@@ -6,11 +6,11 @@ Pengunjung dapat memilih layanan, memeriksa jadwal, dan mengajukan reservasi di 
 
 ## Latar belakang dan kebutuhan
 
-Tim proyek melakukan **wawancara langsung dengan pemangku kepentingan Agribusiness and Technology Park (ATP) IPB**. Saat itu, pemohon mengisi formulir dan berkomunikasi langsung dengan petugas. Petugas perlu memeriksa berkas, mencocokkan jadwal, dan menyampaikan keputusan secara manual.
+Kebutuhan sistem ini digali melalui **wawancara langsung dengan pemangku kepentingan Agribusiness and Technology Park (ATP) IPB**. Saat wawancara berlangsung, pemohon mengisi formulir dan berkomunikasi langsung dengan petugas. Petugas memeriksa berkas, mencocokkan jadwal, dan menyampaikan keputusan secara manual.
 
-Tim mempelajari formulir yang digunakan ATP dan dokumen pendukung dari pengelola. Setelah mengevaluasi versi pertama bersama tim, pihak ATP memberikan SOP reservasi yang lebih rinci. Tim kemudian menambah pilihan layanan, menyesuaikan sesi kunjungan, dan membedakan kolom serta lampiran untuk setiap layanan.
+Formulir reservasi, SOP, dan dokumen pendukung dari ATP IPB menjadi acuan untuk menentukan pilihan layanan, sesi kunjungan, data yang perlu diisi, serta surat yang harus dilampirkan untuk setiap layanan.
 
-Repositori ini melanjutkan [proyek tim](https://github.com/Syaamil29/Project-RPL-2026) secara individu. Tabel berikut memetakan fitur yang dikembangkan untuk memenuhi **20 kebutuhan fungsional** dalam *Laporan Akhir Project RPL Kelompok 6 Paralel 3*, bagian III.1.1–III.1.2 (halaman PDF 10–11). Nomor mengikuti urutan dalam dokumen tersebut.
+Tabel berikut menunjukkan bagaimana fitur aplikasi memenuhi **20 kebutuhan fungsional** sesuai urutan dalam dokumen spesifikasi kebutuhan sistem.
 
 | No. | Kebutuhan | Implementasi |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
 Simpan `SUPABASE_SERVICE_ROLE_KEY` hanya di server. Jangan beri awalan `NEXT_PUBLIC_` pada kunci ini atau memasukkan `.env.local` ke Git.
 
 > [!IMPORTANT]
-> Versi individu ini masih menggunakan Supabase proyek tim. Pengajuan reservasi, perubahan status, dan penyuntingan konten akan memengaruhi data bersama. Gunakan lingkungan terpisah untuk pengujian yang mengubah data.
+> Aplikasi menggunakan basis data Supabase bersama. Pengajuan reservasi, perubahan status, dan penyuntingan konten akan memengaruhi data bersama. Gunakan lingkungan terpisah untuk pengujian yang mengubah data.
 
 Jalankan `npm run dev` lalu buka [localhost:3000](http://localhost:3000). Untuk login Google, pastikan Supabase Auth mengizinkan alamat callback lokal `http://localhost:3000/auth/callback`.
 
