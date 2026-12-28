@@ -1,86 +1,99 @@
-# Sistem Informasi Reservasi & Layanan ATP IPB
+# Sistem Informasi Reservasi dan Layanan ATP IPB
 
-Sistem Informasi ini dirancang khusus untuk mengelola proses pendaftaran, jadwal ketersediaan, serta administrasi layanan di **Agribusiness and Technology Park (ATP) IPB University**. Aplikasi ini mempermudah pengguna untuk melakukan reservasi berbagai kebutuhan layanan dan membantu administrator dalam menyetujui, menolak, serta memantau jadwal secara real-time.
+Pengunjung dapat memilih layanan, memeriksa jadwal, dan mengajukan reservasi di **Agribusiness and Technology Park (ATP) IPB**. Tim ATP meninjau pengajuan dari daftar reservasi atau kalender, lalu mencatat keputusan yang bisa dilihat kembali oleh pemohon.
 
----
+![Beranda ATP IPB dengan akses ke formulir dan riwayat reservasi](docs/screenshots/beranda.jpg)
 
-## Fitur Utama
+## Latar belakang dan kebutuhan
 
-### Fitur Pengguna (User)
-- **Reservasi Dinamis:** Formulir reservasi satu pintu yang menyesuaikan input secara kondisional berdasarkan jenis kebutuhan (Agroedutourism, Agripreneurcamp, Ruangan, Camping, dan Survey/Wawancara).
-- **Validasi Cerdas:** Validasi pengisian tanggal minimum H+1 (mulai besok) serta batas tanggal selesai acara.
-- **Kalender Ketersediaan (Jadwal):** Visualisasi kalender bulanan interaktif yang menampilkan slot waktu/hari yang kosong (hijau), tentative/pending (kuning), atau penuh/booked (merah).
-- **Riwayat Reservasi:** Memantau riwayat pengajuan reservasi beserta detail dokumen dan status persetujuan dari Admin.
+Tim proyek melakukan **wawancara langsung dengan pemangku kepentingan Agribusiness and Technology Park (ATP) IPB**. Saat itu, pemohon mengisi formulir dan berkomunikasi langsung dengan petugas. Petugas perlu memeriksa berkas, mencocokkan jadwal, dan menyampaikan keputusan secara manual.
 
-### Fitur Administrator (Admin)
-- **Admin Dashboard:** Panel kendali utama untuk mengelola seluruh sistem ATP IPB.
-- **Kelola Reservasi:** List reservasi masuk dengan fitur persetujuan (*Approved*) dan penolakan (*Rejected*) cepat.
-- **Visualisasi Jadwal Admin:** Kalender interaktif khusus admin untuk memantau status slot dan melakukan aksi update status langsung dari kalender.
-- **Kelola Katalog & Kegiatan:** Mengelola data bento grid kegiatan ATP serta katalog produk yang dipasarkan.
+Tim mempelajari formulir yang digunakan ATP dan dokumen pendukung dari pengelola. Setelah mengevaluasi versi pertama bersama tim, pihak ATP memberikan SOP reservasi yang lebih rinci. Tim kemudian menambah pilihan layanan, menyesuaikan sesi kunjungan, dan membedakan kolom serta lampiran untuk setiap layanan.
 
----
+Repositori ini melanjutkan [proyek tim](https://github.com/Syaamil29/Project-RPL-2026) secara individu. Tabel berikut memetakan fitur yang dikembangkan untuk memenuhi **20 kebutuhan fungsional** dalam *Laporan Akhir Project RPL Kelompok 6 Paralel 3*, bagian III.1.1–III.1.2 (halaman PDF 10–11). Nomor mengikuti urutan dalam dokumen tersebut.
 
-## Tech Stack
+| No. | Kebutuhan | Implementasi |
+| --- | --- | --- |
+| 1 | Masuk ke sistem | Pengguna masuk dengan akun Google melalui Supabase Auth. |
+| 2–5 | Mengenal ATP sebelum berkunjung | Pengunjung dapat membaca profil, melihat fasilitas dan kegiatan, serta mencari produk di katalog. |
+| 6 | Memeriksa ketersediaan | Kalender menampilkan status per tanggal, sesi, dan ruangan sesuai filter layanan. |
+| 7–9 | Mengajukan reservasi | Pemohon memilih layanan, mengisi formulir yang sesuai, dan mengunggah surat pendukung. |
+| 10–11 | Memantau pengajuan | Riwayat menampilkan detail, status, dan alasan penolakan jika tersedia. Pemohon dapat menyaring daftar berdasarkan status. |
+| 12–16 | Meninjau dan memutuskan permohonan | Admin melihat daftar pengajuan, membuka dokumen, memeriksa jadwal, lalu menyetujui atau menolak permohonan. |
+| 17–19 | Memperbarui informasi publik | Admin mengatur kontak dan jam operasional pada profil ATP serta mengelola katalog produk dan kegiatan. |
+| 20 | Membedakan akses pemohon dan admin | Riwayat pemohon difilter berdasarkan akun yang masuk. Panel admin memeriksa peran pengguna sebelum membuka daftar seluruh pengajuan. |
 
-- **Core Framework:** Next.js (App Router)
-- **Bahasa Pemrograman:** TypeScript
-- **Database & Auth:** Supabase (PostgreSQL & Supabase Auth)
-- **Styling:** Tailwind CSS
-- **State & Form Management:** React Hook Form
-- **Type Checking:** TypeScript Compiler (`tsc`)
+## Alur reservasi
 
----
+### 1. Periksa jadwal
 
+Buka **Cek Jadwal**, pilih layanan, lalu klik tanggal yang diinginkan. Hijau berarti **tersedia**, kuning berarti **menunggu persetujuan**, dan merah berarti **penuh**. Untuk peminjaman ruangan, periksa juga status ruangan yang dituju di panel sebelah kanan.
 
-## Struktur Folder Penting
+![Kalender bulanan dengan filter layanan dan rincian ketersediaan per tanggal](docs/screenshots/jadwal.jpg)
 
-```text
-├── app/                  # Next.js App Router Pages
-│   ├── (admin)/admin/    # Rute & Dashboard Halaman Admin
-│   └── (user)/reservasi/ # Rute & Form/Jadwal Halaman User
-├── components/           # Reusable React Components
-│   ├── reservation/      # Formulir & Section Reservasi Dinamis
-│   └── AdminNavbar.tsx   # Header Navigasi Khusus Admin
-├── lib/                  # Utilities, Konfigurasi & Library Core
-│   ├── supabase.ts       # Supabase Client Wrapper
-│   └── reservation/      # Core Library Sistem Reservasi
-│       ├── types.ts      # Definisi Interface & Tipe TypeScript
-│       ├── row.ts        # Model Database Row & Select Columns
-│       ├── display.ts    # Helper Formatting Display Data di UI
-│       └── build-insert.ts # Mapper Payload Form ke Row Database
-```
+### 2. Pilih layanan dan lengkapi berkas
 
----
+Masuk dengan akun Google untuk mengirim reservasi. Isi nama, instansi, email, nomor telepon, tanggal kegiatan, dan jumlah pengunjung. Pilihan berikutnya bergantung pada jenis layanan.
 
-## Cara Menjalankan Secara Lokal
+| Layanan | Informasi khusus | Lampiran |
+| --- | --- | --- |
+| Agroedutourism | Satu dari tiga sesi kunjungan | Surat kunjungan |
+| Agripreneurcamp | Paket Beginner, Middle, atau Custom dan sesi pelatihan | Surat pelatihan |
+| Peminjaman ruangan | Balai Rakyat Indonesia, Ruang Meeting, atau Ruang VIP untuk setengah hari atau sehari penuh | Surat peminjaman |
+| Camping | Paket Basic, Premium, atau Custom dan tanggal selesai | Surat permohonan acara |
+| Survei atau wawancara | Tujuan dan waktu kegiatan | Surat kegiatan |
 
-### 1. Kloning Repositori
+![Formulir reservasi dengan lima pilihan layanan dan kolom kontak pemohon](docs/screenshots/reservasi.jpg)
+
+### 3. Pantau keputusan
+
+Pengajuan baru masuk ke daftar **Menunggu Persetujuan**. Admin meninjau jadwal dan dokumen pendukung sebelum mengambil keputusan. Pemohon dapat membuka **Riwayat** untuk melihat apakah pengajuan masih menunggu, disetujui, atau ditolak.
+
+## Fasilitas dan produk
+
+Halaman **Fasilitas** memperkenalkan lokasi yang dapat dipelajari pengunjung, seperti Smart Greenhouse Nursery, Plant Factory, dan kebun hidroponik.
+
+![Daftar fasilitas ATP dengan foto dan deskripsi tiap lokasi](docs/screenshots/fasilitas.jpg)
+
+Di **Katalog Produk**, pengunjung dapat mencari hasil panen berdasarkan nama dan membandingkan harga sebelum membuka detail produk.
+
+![Pencarian produk dan daftar hasil panen beserta harga](docs/screenshots/katalog.jpg)
+
+## Menjalankan aplikasi secara lokal
+
+Aplikasi menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, dan React Hook Form. Supabase menyediakan PostgreSQL, autentikasi, dan penyimpanan berkas.
+
+Siapkan Node.js 20.9 atau lebih baru, npm, serta akses ke proyek Supabase yang sudah dikonfigurasi. Repositori ini belum menyertakan migrasi untuk membuat skema dari awal.
+
 ```bash
-git clone <repository-url>
-cd Project-RPL-2026
+git clone https://github.com/farrelachr/sistem-informasi-atp.git
+cd sistem-informasi-atp
+npm ci
 ```
 
-### 2. Instalasi Dependensi
-```bash
-npm install
+Buat berkas `.env.local` di direktori utama proyek.
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
+# Khusus server untuk pengelolaan katalog dan kegiatan oleh admin
+SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
 ```
 
-### 3. Konfigurasi Environment Variables (`.env.local`)
-Buat berkas `.env.local` di root folder proyek dan masukkan kredensial Supabase Anda:
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
+Simpan `SUPABASE_SERVICE_ROLE_KEY` hanya di server. Jangan beri awalan `NEXT_PUBLIC_` pada kunci ini atau memasukkan `.env.local` ke Git.
 
-### 4. Jalankan Development Server
-```bash
-npm run dev
-```
-Buka [http://localhost:3000](http://localhost:3000) pada browser Anda untuk melihat hasilnya.
+> [!IMPORTANT]
+> Versi individu ini masih menggunakan Supabase proyek tim. Pengajuan reservasi, perubahan status, dan penyuntingan konten akan memengaruhi data bersama. Gunakan lingkungan terpisah untuk pengujian yang mengubah data.
 
-### 5. Verifikasi Tipe Data & Build
-Untuk memastikan tidak ada error TypeScript sebelum melakukan deployment:
-```bash
-npx tsc --noEmit
-npm run build
-```
+Jalankan `npm run dev` lalu buka [localhost:3000](http://localhost:3000). Untuk login Google, pastikan Supabase Auth mengizinkan alamat callback lokal `http://localhost:3000/auth/callback`.
+
+## Panduan kode
+
+| Lokasi | Isi |
+| --- | --- |
+| [Halaman pengunjung](app/%28user%29) | Beranda, fasilitas, produk, formulir, jadwal, dan riwayat |
+| [Panel admin](app/%28admin%29/admin) | Peninjauan reservasi, kalender, katalog, dan kegiatan |
+| [Komponen reservasi](components/reservation) | Kolom umum dan formulir khusus tiap layanan |
+| [Logika reservasi](lib/reservation) | Validasi tanggal, tipe data, dan pemetaan nilai formulir ke tabel reservasi |
+
+Jalankan `npm run lint`, `npx tsc --noEmit`, dan `npm run build` untuk memeriksa kode sebelum rilis.
