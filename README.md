@@ -49,6 +49,21 @@ Masuk dengan akun Google untuk mengirim reservasi. Isi nama, instansi, email, no
 
 Pengajuan baru masuk ke daftar **Menunggu Persetujuan**. Admin meninjau jadwal dan dokumen pendukung sebelum mengambil keputusan. Pemohon dapat membuka **Riwayat** untuk melihat apakah pengajuan masih menunggu, disetujui, atau ditolak.
 
+## Dashboard admin
+
+Petugas ATP yang masuk dengan akun berperan admin dapat membuka `/admin`. Halaman ini menyediakan empat pintasan untuk menangani reservasi dan memperbarui informasi yang dilihat pengunjung.
+
+![Dashboard admin ATP IPB dengan menu Reservasi, Visualisasi Jadwal, Kelola Produk, dan Kelola Kegiatan](docs/screenshots/dashboard-admin.jpg)
+
+| Menu | Fungsi |
+| --- | --- |
+| **Reservasi** · `/admin/reservasi` | Tinjau permohonan yang menunggu persetujuan, buka surat pendukung, dan setujui atau tolak pengajuan. Admin dapat menambahkan alasan penolakan yang akan muncul di riwayat pemohon. |
+| **Visualisasi Jadwal** · `/admin/jadwal` | Pilih tanggal pada kalender untuk memeriksa slot dan melihat reservasi hari itu. Admin dapat menyetujui atau menolak pengajuan langsung dari kalender. |
+| **Kelola Produk** · `/admin/katalog` | Tambah atau edit nama, kategori, harga, deskripsi, dan foto produk. Atur urutan foto untuk memilih sampul, lalu simpan sebagai draf atau terbitkan di katalog. |
+| **Kelola Kegiatan** · `/admin/kegiatan` | Cari kegiatan berdasarkan nama atau deskripsi, perbarui informasi dan gambar, lalu pilih kegiatan yang akan ditampilkan di beranda. |
+
+Menu **Profil** di bilah navigasi membuka `/admin/profil`. Di sini admin dapat memperbarui email, nomor telepon, jam operasional, dan tautan Instagram ATP.
+
 ## Fasilitas dan produk
 
 Halaman **Fasilitas** memperkenalkan lokasi yang dapat dipelajari pengunjung, seperti Smart Greenhouse Nursery, Plant Factory, dan kebun hidroponik.
