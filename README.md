@@ -180,9 +180,6 @@ SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
 
 Simpan `SUPABASE_SERVICE_ROLE_KEY` hanya di server. Jangan beri awalan `NEXT_PUBLIC_` pada kunci ini atau memasukkan `.env.local` ke Git.
 
-> [!IMPORTANT]
-> Aplikasi menggunakan basis data Supabase bersama. Pengajuan reservasi, perubahan status, dan penyuntingan konten akan memengaruhi data bersama. Gunakan lingkungan terpisah untuk pengujian yang mengubah data.
-
 Jalankan `npm run dev` lalu buka [localhost:3000](http://localhost:3000). Untuk login Google, pastikan Supabase Auth mengizinkan alamat callback lokal `http://localhost:3000/auth/callback`.
 
 ## Panduan kode
