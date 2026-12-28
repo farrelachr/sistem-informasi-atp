@@ -65,7 +65,11 @@ Masuk dengan akun Google yang memiliki akses admin, lalu buka `/admin`. Aplikasi
 
 Empat menu pertama tersedia sebagai kartu di dashboard. **Profil** dapat dibuka dari bilah navigasi. Di layar kecil, buka ikon menu untuk berpindah halaman. Pilih **Dashboard** untuk kembali ke halaman utama admin atau **Logout** untuk mengakhiri sesi.
 
+> Kelima tangkapan layar berikut menggunakan data contoh. Tampilan tabel reservasi diperlebar agar semua kolom terlihat.
+
 ### Reservasi
+
+![Daftar pengajuan yang menunggu keputusan dan riwayat reservasi beserta statusnya](docs/screenshots/admin-reservasi.jpg)
 
 Halaman ini memisahkan **Menunggu Persetujuan** dari **Riwayat Reservasi**. Pengajuan terbaru muncul lebih dahulu. Pilih **Refresh Data** untuk memuat ulang daftar.
 
@@ -88,6 +92,8 @@ Daftar reservasi dan kalender menggunakan [aturan yang sama](lib/reservation/con
 
 ### Visualisasi Jadwal
 
+![Kalender reservasi dengan filter layanan, daftar pengaju, dan tombol persetujuan](docs/screenshots/admin-jadwal.jpg)
+
 Gunakan kalender saat ingin memeriksa kapasitas sebelum mengambil keputusan. Pindah bulan dengan tombol panah, pilih **Hari Ini** untuk kembali ke tanggal sekarang, atau gunakan **Daftar Tabel Reservasi** untuk memeriksa dokumen. **Refresh Data** memuat ulang jadwal.
 
 - **Filter layanan.** Pilih **Semua Layanan** atau salah satu dari lima layanan. Reservasi yang ditolak tidak memengaruhi ketersediaan.
@@ -99,12 +105,16 @@ Sebagai contoh, jika Sesi 1 Agroedutourism sudah disetujui, tanggal tersebut bis
 
 ### Kelola Produk
 
+![Daftar produk dengan pencarian, filter kategori, harga, dan status publikasi](docs/screenshots/admin-katalog.jpg)
+
 1. **Temukan produk.** Cari nama atau deskripsi, lalu saring berdasarkan kategori dan status. Urutkan nama A–Z atau Z–A, atau harga dari terendah maupun tertinggi.
 2. **Buka editor.** Pilih **Tambah Produk** untuk membuat entri atau klik baris produk untuk mengeditnya. Pilih kategori yang tersedia atau ketik nama kategori baru.
 3. **Lengkapi detail.** Isi nama, harga jual dalam rupiah, deskripsi, dan galeri foto. Foto pertama menjadi sampul.
 4. **Simpan atau terbitkan.** Untuk **Draft**, cukup isi nama. Untuk **Publish**, lengkapi juga kategori, harga lebih dari Rp0, deskripsi, dan foto sampul.
 
 ### Kelola Kegiatan
+
+![Daftar kegiatan terbit dan draf dengan pilihan edit dan hapus](docs/screenshots/admin-kegiatan.jpg)
 
 Pilih **Tambah Kegiatan** untuk membuat program baru. Untuk memperbarui program yang sudah ada, cari nama atau deskripsinya, saring berdasarkan status, lalu urutkan nama A–Z atau Z–A. Klik baris kegiatan untuk membuka editor.
 
@@ -123,6 +133,8 @@ Pilih **Tambah Kegiatan** untuk membuat program baru. Untuk memperbarui program 
 | **Hapus** | Buka dari daftar atau editor, lalu pilih **Ya, Hapus** untuk menghapus entri secara permanen. Pilih **Batal** untuk mempertahankannya. |
 
 ### Profil ATP
+
+![Formulir kontak ATP, jam operasional, dan tautan Instagram](docs/screenshots/admin-profil.jpg)
 
 Menu **Profil** mengatur informasi publik ATP. Formulir memuat data yang tersimpan dan memeriksa empat kolom sebelum menyimpan perubahan.
 
